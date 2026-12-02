@@ -53,70 +53,75 @@ class DatabaseSeeder extends Seeder
             ['starts_on' => '2025-09-01', 'ends_on' => '2026-07-15', 'is_current' => false]
         );
 
-       foreach ([
-    // Ijebu-Ode, Ogun State
-    ['His Place Model College', 'Ijebu Ode', 'Ogun'],
-    ['Overcomer Group of Schools', 'Ijebu Ode', 'Ogun'],
-    ['Vanguard Academy', 'Ijebu Ode', 'Ogun'],
-    ['Christ the King Catholic College', 'Ijebu Ode', 'Ogun'],
-    ['Adeola Odutola College', 'Ijebu Ode', 'Ogun'],
-    ['Anglican Girls Grammar School', 'Ijebu Ode', 'Ogun'],
-    ['Ansar-Ud-Deen High School', 'Ijebu Ode', 'Ogun'],
-    ['Christ Church High School', 'Ijebu Ode', 'Ogun'],
-    ['Elshaddai Model College', 'Ijebu Ode', 'Ogun'],
-    ['Excellent Achievers College', 'Ijebu Ode', 'Ogun'],
-    ['Floret Academy', 'Ijebu Ode', 'Ogun'],
-    ['Golden Gait Model College', 'Ijebu Ode', 'Ogun'],
-    ['Government Science and Technical College', 'Ijebu Ode', 'Ogun'],
-    ['Ijebu Muslim College', 'Ijebu Ode', 'Ogun'],
-    ['Ijebu Ode Grammar School', 'Ijebu Ode', 'Ogun'],
-    ['Muslim Girls High School', 'Ijebu Ode', 'Ogun'],
-    ['Our Lady of Apostles Secondary School', 'Ijebu Ode', 'Ogun'],
-    ['Sanni Luba College', 'Ijebu Ode', 'Ogun'],
-    ['TASUED Secondary School', 'Ijebu Ode', 'Ogun'],
-    ['Varsity Children Grammar School', 'Ijebu Ode', 'Ogun'],
-    ['Shining Light Group of Schools', 'Ilese-Ijebu', 'Ogun'],
-    ['Molusi College', 'Ijebu Igbo', 'Ogun'],
-    ['Ijebu Igbo Girls Grammar School', 'Ijebu Igbo', 'Ogun'],
-    ['Abusi Edumare Academy', 'Ijebu Igbo', 'Ogun'],
-    ['Mayflower School', 'Ikenne', 'Ogun'],
+        foreach ([
+            // Ijebu-Ode, Ogun State
+            ['His Place Model College', 'Ijebu Ode', 'Ogun'],
+            ['Overcomer Group of Schools', 'Ijebu Ode', 'Ogun'],
+            ['Vanguard Academy', 'Ijebu Ode', 'Ogun'],
+            ['Christ the King Catholic College', 'Ijebu Ode', 'Ogun'],
+            ['Adeola Odutola College', 'Ijebu Ode', 'Ogun'],
+            ['Anglican Girls Grammar School', 'Ijebu Ode', 'Ogun'],
+            ['Ansar-Ud-Deen High School', 'Ijebu Ode', 'Ogun'],
+            ['Christ Church High School', 'Ijebu Ode', 'Ogun'],
+            ['Elshaddai Model College', 'Ijebu Ode', 'Ogun'],
+            ['Excellent Achievers College', 'Ijebu Ode', 'Ogun'],
+            ['Floret Academy', 'Ijebu Ode', 'Ogun'],
+            ['Golden Gait Model College', 'Ijebu Ode', 'Ogun'],
+            ['Government Science and Technical College', 'Ijebu Ode', 'Ogun'],
+            ['Ijebu Muslim College', 'Ijebu Ode', 'Ogun'],
+            ['Ijebu Ode Grammar School', 'Ijebu Ode', 'Ogun'],
+            ['Muslim Girls High School', 'Ijebu Ode', 'Ogun'],
+            ['Our Lady of Apostles Secondary School', 'Ijebu Ode', 'Ogun'],
+            ['Sanni Luba College', 'Ijebu Ode', 'Ogun'],
+            ['TASUED Secondary School', 'Ijebu Ode', 'Ogun'],
+            ['Varsity Children Grammar School', 'Ijebu Ode', 'Ogun'],
+            ['Shining Light Group of Schools', 'Ilese-Ijebu', 'Ogun'],
+            ['Molusi College', 'Ijebu Igbo', 'Ogun'],
+            ['Ijebu Igbo Girls Grammar School', 'Ijebu Igbo', 'Ogun'],
+            ['Abusi Edumare Academy', 'Ijebu Igbo', 'Ogun'],
+            ['Mayflower School', 'Ikenne', 'Ogun'],
 
-    // Lagos State
-    ['American International School of Lagos', 'Victoria Island', 'Lagos'],
-    ['British International School Lagos', 'Victoria Island', 'Lagos'],
-    ['Kings College', 'Lagos Island', 'Lagos'],
-    ['Queens College', 'Yaba', 'Lagos'],
-    ['Igbobi College', 'Yaba', 'Lagos'],
-    ['CMS Grammar School', 'Bariga', 'Lagos'],
-    ['St Gregorys College', 'Ikoyi', 'Lagos'],
-    ['Holy Child College', 'Ikoyi', 'Lagos'],
-    ['Grange School', 'Ikeja', 'Lagos'],
-    ['Chrisland High School', 'Ikeja', 'Lagos'],
-    ['Avi-Cenna International School', 'Ikeja', 'Lagos'],
-    ['Vivian Fowler Memorial College', 'Ikeja', 'Lagos'],
-    ['Dowen College', 'Lekki', 'Lagos'],
-    ['Meadow Hall School', 'Lekki', 'Lagos'],
-    ['Lekki British International School', 'Lekki', 'Lagos'],
-    ['Greensprings School', 'Lekki', 'Lagos'],
-    ['Childrens International School', 'Lekki', 'Lagos'],
-    ['Whitesands School', 'Lekki', 'Lagos'],
-    ['Atlantic Hall', 'Epe', 'Lagos'],
-    ['Federal Government College Ijanikin', 'Ijanikin', 'Lagos'],
-    ['Federal Science and Technical College Yaba', 'Yaba', 'Lagos'],
-    ['Methodist Girls High School', 'Yaba', 'Lagos'],
-    ['St Finbarrs College', 'Akoka', 'Lagos'],
-    ['Lagos Baptist Academy', 'Obanikoro', 'Lagos'],
-    ['Dansol High School', 'Ikeja', 'Lagos'],
-] as [$name, $city, $state]) {
-    School::query()->updateOrCreate(
-        ['name' => $name],
-        [
-            'slug' => Str::slug($name),
-            'city' => $city,
-            'state' => $state,
-        ]
-    );
-}
+            // Demo schools referenced by the seeded users, children and listings
+            ['Greenwood Primary School', 'Ijebu Ode', 'Ogun'],
+            ['Corona Primary School', 'Lekki', 'Lagos'],
+            ['Sacred Heart College', 'Abeokuta', 'Ogun'],
+
+            // Lagos State
+            ['American International School of Lagos', 'Victoria Island', 'Lagos'],
+            ['British International School Lagos', 'Victoria Island', 'Lagos'],
+            ['Kings College', 'Lagos Island', 'Lagos'],
+            ['Queens College', 'Yaba', 'Lagos'],
+            ['Igbobi College', 'Yaba', 'Lagos'],
+            ['CMS Grammar School', 'Bariga', 'Lagos'],
+            ['St Gregorys College', 'Ikoyi', 'Lagos'],
+            ['Holy Child College', 'Ikoyi', 'Lagos'],
+            ['Grange School', 'Ikeja', 'Lagos'],
+            ['Chrisland High School', 'Ikeja', 'Lagos'],
+            ['Avi-Cenna International School', 'Ikeja', 'Lagos'],
+            ['Vivian Fowler Memorial College', 'Ikeja', 'Lagos'],
+            ['Dowen College', 'Lekki', 'Lagos'],
+            ['Meadow Hall School', 'Lekki', 'Lagos'],
+            ['Lekki British International School', 'Lekki', 'Lagos'],
+            ['Greensprings School', 'Lekki', 'Lagos'],
+            ['Childrens International School', 'Lekki', 'Lagos'],
+            ['Whitesands School', 'Lekki', 'Lagos'],
+            ['Atlantic Hall', 'Epe', 'Lagos'],
+            ['Federal Government College Ijanikin', 'Ijanikin', 'Lagos'],
+            ['Federal Science and Technical College Yaba', 'Yaba', 'Lagos'],
+            ['Methodist Girls High School', 'Yaba', 'Lagos'],
+            ['St Finbarrs College', 'Akoka', 'Lagos'],
+            ['Lagos Baptist Academy', 'Obanikoro', 'Lagos'],
+            ['Dansol High School', 'Ikeja', 'Lagos'],
+        ] as [$name, $city, $state]) {
+            School::query()->updateOrCreate(
+                ['name' => $name],
+                [
+                    'slug' => Str::slug($name),
+                    'city' => $city,
+                    'state' => $state,
+                ]
+            );
+        }
     }
 
     private function seedUsers(): void
