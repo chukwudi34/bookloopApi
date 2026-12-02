@@ -171,4 +171,20 @@ php artisan storage:link
 - Set `FRONTEND_URL` to the deployed frontend and `PAYSTACK_CALLBACK_URL` to `https://<frontend>/checkout/callback`.
 - Serve over HTTPS (required for Paystack webhooks and secure cookies).
 - Run the scheduler and a queue worker under supervisor or the platform's cron.
+
+## Docker / Render
+
+`Dockerfile` builds a single image with nginx, php-fpm and the scheduler. Vite assets and Composer dependencies are built in earlier stages.
+
+```bash
+docker compose up --build   # app on http://localhost:8000, MySQL on 3307
+```
+
+To deploy on Render, create a **Web Service** from this repository with the **Docker** runtime, then:
+
+- Attach a persistent disk at `/var/www/html/storage/app/public` for uploaded images (or switch `FILESYSTEM_DISK` to `s3`), otherwise uploads are lost on deploy.
+- Set `APP_KEY` (Render's *Generate* button), `APP_URL`, the MySQL `DB_*` values, Paystack keys, `FRONTEND_URL` and `PAYSTACK_CALLBACK_URL`.
+- Leave `RUN_MIGRATIONS=true` (the default) so migrations run on start, or set it to `false` and run `php artisan migrate --force` as a pre-deploy command.
+
+The container listens on `$PORT` (defaults to `10000`), and supervisor keeps nginx, php-fpm and `php artisan schedule:work` running, logging to stdout/stderr.
 # bookloopApi
