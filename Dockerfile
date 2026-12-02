@@ -8,7 +8,7 @@ FROM node:22-alpine AS assets
 WORKDIR /app
 
 COPY package.json .npmrc ./
-RUN npm install --no-audit --no-fund
+RUN npm install --no-audit --no-fund --fetch-retries=5 --fetch-timeout=300000
 
 COPY vite.config.js ./
 COPY resources ./resources
@@ -67,6 +67,7 @@ COPY --from=assets /app/public/build ./public/build
 RUN [ -f .env ] || cp .env.example .env \
     && mkdir -p storage/app/public storage/framework/cache storage/framework/sessions \
         storage/framework/views storage/logs bootstrap/cache \
+    && rm -f bootstrap/cache/*.php \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod +x /usr/local/bin/entrypoint.sh \
     && rm -f /etc/nginx/http.d/default.conf
